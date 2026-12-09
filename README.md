@@ -16,6 +16,8 @@ This repo installs a **methodology layer** on top of Claude Code — behavioral 
 | `/implement` | `~/.claude/commands/` | Feature implementation workflow (code → test → fresh-context review → report) |
 | `/pr-review` | `~/.claude/commands/` | Fresh-context merge gate (correctness, authz, tests, ADR compliance, scope → PASS/CHANGES); required before any merge |
 | `/handoff` | `~/.claude/commands/` | Re-surface the last thing a session copied for you (`~/.claude/handoffs/`) |
+| `work-item-standard.md` | `~/Knowledge-Base/_system/reference/` | Stages, gates and the per-item record for software work shared between coding agents; opt-in per project (an `items/` folder) |
+| `/queue` | `~/.claude/commands/` | Bring up the work items waiting on you, one at a time, and record your answers |
 | `/loose-ends` | `~/.claude/commands/` | End-of-session sweep: finish what the rules allow, ask once, queue the rest in `<business>/queue.md` |
 | `/project` | `~/Knowledge-Base/.claude/commands/` | Project lifecycle management (roadmaps, gates, autonomous runner) |
 | `/log-work` | `~/Knowledge-Base/.claude/commands/` | Manual work log review/creation |
@@ -29,7 +31,7 @@ This repo installs a **methodology layer** on top of Claude Code — behavioral 
 | `run-project.py` | `~/Knowledge-Base/_system/scripts/` | Autonomous runner — one long run to the next gate, with a verifier subagent before the gate |
 | `open-roadmap.sh` | `~/Knowledge-Base/_system/scripts/` | Open roadmap in Marked 2 (or default viewer) |
 | `handoff.sh` | `~/Knowledge-Base/_system/scripts/` | Stores + pbcopys handoff prompts / "Need from you" blocks / commands under `~/.claude/handoffs/` |
-| 7 templates | `~/Knowledge-Base/_system/Templates/` | Roadmap, brief, work log, case study, ROI, overview, company facts (`company.md` per business: KB owner, team, accounts, projects, repos) |
+| 8 templates | `~/Knowledge-Base/_system/Templates/` | Roadmap, brief, work log, work item record, case study, ROI, overview, company facts (`company.md` per business: KB owner, team, accounts, projects, repos) |
 | `pre-commit-secrets` | `~/.scratch/hooks/` | Git hook to block accidental secret commits |
 
 ## Quickstart
