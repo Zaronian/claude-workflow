@@ -301,6 +301,7 @@ install_if_new "$SCRIPT_DIR/commands/global/implement.md" "$CLAUDE_DIR/commands/
 install_if_new "$SCRIPT_DIR/commands/global/pr-review.md" "$CLAUDE_DIR/commands/pr-review.md"
 install_if_new "$SCRIPT_DIR/commands/global/handoff.md" "$CLAUDE_DIR/commands/handoff.md"
 install_if_new "$SCRIPT_DIR/commands/global/loose-ends.md" "$CLAUDE_DIR/commands/loose-ends.md"
+install_if_new "$SCRIPT_DIR/commands/global/queue.md" "$CLAUDE_DIR/commands/queue.md"
 
 # Project commands → ~/Knowledge-Base/.claude/commands/
 KB_CMD_DIR="$KB_DIR/.claude/commands"
@@ -342,12 +343,14 @@ install_if_new "$SCRIPT_DIR/scripts/handoff.sh" "$KB_DIR/_system/scripts/handoff
 
 # Reference guide → ~/Knowledge-Base/_system/reference/ (CLAUDE.md points here for detail)
 install_if_new "$SCRIPT_DIR/reference/system-guide.md" "$KB_DIR/_system/reference/system-guide.md"
+install_if_new "$SCRIPT_DIR/reference/work-item-standard.md" "$KB_DIR/_system/reference/work-item-standard.md"
 
 # --- Component 5: Templates ---
 header "Component 5/6: Templates"
 
 TEMPLATE_DIR="$KB_DIR/_system/Templates"
 install_if_new "$SCRIPT_DIR/templates/roadmap-template.md" "$TEMPLATE_DIR/roadmap-template.md"
+install_if_new "$SCRIPT_DIR/templates/work-item-record-template.md" "$TEMPLATE_DIR/work-item-record-template.md"
 install_if_new "$SCRIPT_DIR/templates/project-brief-template.md" "$TEMPLATE_DIR/project-brief-template.md"
 install_if_new "$SCRIPT_DIR/templates/work-log-entry-template.md" "$TEMPLATE_DIR/work-log-entry-template.md"
 install_if_new "$SCRIPT_DIR/templates/case-study-template.md" "$TEMPLATE_DIR/case-study-template.md"

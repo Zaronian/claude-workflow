@@ -33,14 +33,16 @@ Declare → Execute → Deliver (tests + /pr-review PASS) → Merge + deploy + v
 
 | Gauge | Rule |
 |---|---|
-| `context_window.used_percentage` < 50 | continue |
-| 50–70 | finish + checkpoint; continue only if the next deliverable uses the loaded files, else hand off |
-| ≥ 70 | checkpoint + hand off, always — auto-compaction is a pacing failure, not a tool |
-| any | new session on business/project switch, after a GATE approval, or after ~1 h idle (prompt cache expired) |
+| `context_window.used_percentage` | a percent of the auto-compact window (400K tokens on current models; compaction runs near 92 %), not of the model's full window |
+| boundary reached | new session on a business/project switch, a different work item, after a GATE the user passed, after ~1 h idle (prompt cache expired), or when a deliverable lands and the next one does not use the loaded files |
+| inside a deliverable or stage | keep going; let auto-compaction run |
+| ≥ 80 | checkpoint first (item record or roadmap, work log, commit) so the state is on disk before the summary |
+| after a compaction | re-read the business's CLAUDE.md and the item record or roadmap Session Context before continuing |
+| second compaction in one deliverable or stage | finish the current step, checkpoint, hand off, split the work |
 | `rate_limits.five_hour.used_percentage` ≥ 80 | no new agents; finish the current deliverable; checkpoint; pause until `resets_at` and say so |
 | `rate_limits.seven_day.used_percentage` ≥ 85 | same, and tell the user explicitly |
 
-Why compaction is not a strategy: every turn re-sends the whole context, so a 70 %-full session costs several times a fresh one per turn, and the automatic summary is generic where the roadmap + handoff prompt are targeted.
+Why boundaries and not percentages: the tool compacts on its own well before the model's window is full, and a summary keeps conclusions but drops detail. What protects long work is state written to disk as decisions are made, a checkpoint before the summary, and a re-read after it. Starting fresh at a boundary still pays: every turn re-sends the whole context.
 
 ### Orchestration (subagents)
 

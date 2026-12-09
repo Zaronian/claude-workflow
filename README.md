@@ -16,6 +16,8 @@ This repo installs a **methodology layer** on top of Claude Code — behavioral 
 | `/implement` | `~/.claude/commands/` | Feature implementation workflow (code → test → fresh-context review → report) |
 | `/pr-review` | `~/.claude/commands/` | Fresh-context merge gate (correctness, authz, tests, ADR compliance, scope → PASS/CHANGES); required before any merge |
 | `/handoff` | `~/.claude/commands/` | Re-surface the last thing a session copied for you (`~/.claude/handoffs/`) |
+| `work-item-standard.md` | `~/Knowledge-Base/_system/reference/` | Stages, gates and the per-item record for software work shared between coding agents; opt-in per project (an `items/` folder) |
+| `/queue` | `~/.claude/commands/` | Bring up the work items waiting on you, one at a time, and record your answers |
 | `/loose-ends` | `~/.claude/commands/` | End-of-session sweep: finish what the rules allow, ask once, queue the rest in `<business>/queue.md` |
 | `/project` | `~/Knowledge-Base/.claude/commands/` | Project lifecycle management (roadmaps, gates, autonomous runner) |
 | `/log-work` | `~/Knowledge-Base/.claude/commands/` | Manual work log review/creation |
