@@ -1,6 +1,6 @@
 # Work Item Standard — software work
 
-**Version:** 1 (stages and gates approved 2026-12-08; record approved 2026-12-09).
+**Version:** 1.
 **Applies to:** any model or tool working on software for any business, on work that is managed as work items. Written to be tool-neutral: nothing here depends on which tool or model is running.
 **Owner:** the workspace owner. Change it only with their approval.
 
@@ -38,7 +38,7 @@ Before an item leaves a stage, the session writes to the item's record:
 
 Notes:
 
-- **Requirements is a conversation.** The pattern that worked in the trial: one batch of clarifying questions first (terms, scope edges, which screens), then concrete behaviours to confirm or correct, then edge cases, then a confirmed list. Where existing behaviour is being reused, state that once instead of asking about each detail.
+- **Requirements is a conversation.** A pattern that works: one batch of clarifying questions first (terms, scope edges, which screens), then concrete behaviours to confirm or correct, then edge cases, then a confirmed list. Where existing behaviour is being reused, state that once instead of asking about each detail.
 - **Review fixes.** The reviewer reports; any session may fix. After fixes the item returns to Review as `waiting`, and the same or another qualifying reviewer rechecks. Four failed rounds → `needs you`.
 - **Review is in-session work.** A session that finds an item waiting at Review, written by a different model family, may claim it. No separate paid review service is assumed.
 - **Release never touches production data** beyond additive migrations. Destructive migrations and data rewrites are always `needs you`.
@@ -76,11 +76,11 @@ Everything else the model decides, records in the log with its reasoning, and li
 
 ## 7. The item log
 
-Append-only, inside the item's record. One line per entry: time; who (person, or tool and model); type (`decision`, `action`, `correction`, `permission`, `gate`, `question`, `answer`); what; why; alternatives where there were any. the owner's exact words are quoted for requirements, decisions and corrections. The log is what he audits to see what happened on a task.
+Append-only, inside the item's record. One line per entry: time; who (person, or tool and model); type (`decision`, `action`, `correction`, `permission`, `gate`, `question`, `answer`, `claim`, `release`); what; why; alternatives where there were any. the owner's exact words are quoted for requirements, decisions and corrections. The log is what the owner audits to see what happened on a task.
 
 ## 8. Claiming work
 
-- A session claims **one stage of one item** by writing its idbusiness (tool, model, session, time) to the item. One claim per session.
+- A session claims **one stage of one item** by writing its identity (tool, model, session, time) to the item. One claim per session.
 - **Order:** highest priority first; among equals, the item furthest along (finish before starting); then the oldest.
 - **Eligibility:** never claim an item that `needs you`. Claim a Review only for code written by a different model family.
 - **Lease:** a claim lapses after 60 minutes without an update, and the item returns to `waiting`. Any write to the record renews it.
@@ -93,11 +93,11 @@ The item moves to `needs you` with one request. The session releases its claim a
 | Type | What it is | Where it is answered |
 |---|---|---|
 | Define | A multi-turn conversation to settle requirements | Live session |
-| Decide | A choice between stated options, with a recommendation | Session now; portal later |
-| Clarify | One factual question | Session now; portal later |
-| Permit | Approval to do a named thing | Session now; portal later |
-| Provide | Access, a credential, a file, a contact | Session now; portal later |
-| Review | Look at a result and accept or send back | Session now; portal later |
+| Decide | A choice between stated options, with a recommendation | Live session |
+| Clarify | One factual question | Live session |
+| Permit | Approval to do a named thing | Live session |
+| Provide | Access, a credential, a file, a contact | Live session |
+| Review | Look at a result and accept or send back | Live session |
 
 Every request states: the question; the options and a recommendation; what is blocked; what continues meanwhile. Questions are batched — everything known to be needed is asked at once.
 

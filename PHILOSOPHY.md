@@ -46,7 +46,7 @@ Hooks run automatically without any human action:
 
 **notify.sh** (Notification + Stop hook) — Plays different macOS sounds for different events: a ping when Claude needs permission approval, a funk sound when a task completes. This means you can work on something else while Claude runs and know when it's done or needs you.
 
-**statusline.sh** — Shows the current model, context window usage percentage, session cost, and git branch in Claude's status bar. The context percentage is particularly valuable — when it hits 70%+, performance degrades, and you should consider a session handoff.
+**statusline.sh** — Shows the current model, context window usage percentage, session cost, and git branch in Claude's status bar. The context percentage is measured against the point where Claude Code compacts the conversation on its own, so it shows how close a summary is. Checkpoint your work before it gets there, and start a fresh session at a natural boundary rather than at a fixed percentage.
 
 **daily-review.sh** — A script (run manually or via cron) that generates an HTML report analyzing the day's work across all entities, identifying patterns and suggesting improvements.
 
