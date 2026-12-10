@@ -10,6 +10,11 @@ Work items that need the owner sit at status "needs you" with one request each (
    ```
    grep -l -i -E '^\| Status \| *`?needs you' ~/Knowledge-Base/*/projects/*/items/*.md 2>/dev/null
    ```
+   Also find items that are still being worked but carry an unanswered request (standard, section 9):
+   ```
+   grep -l -i -E '^\| Open request \| *`?(define|decide|clarify|permit|provide|review)' ~/Knowledge-Base/*/projects/*/items/*.md 2>/dev/null
+   ```
+   Show these as "claimed, with a request". When the owner answers one, write the answer and set "Open request" to `none`; do not change its stage, status or claim (skip step 7 for it).
    Narrow to the business, project or item id in the arguments if one was given. `git pull` each repo that has matches first, so the records are current.
 2. **Order them:** priority (high first), then stage furthest along (release → plan), then the oldest request.
 3. **Show the queue** as one line per item: id · title · request type · what is blocked. With `list`, stop here. If nothing is waiting, say so in one line and stop.
