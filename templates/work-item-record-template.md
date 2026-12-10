@@ -4,15 +4,19 @@
 |---|---|
 | Project | <business> / <project> |
 | Stage | plan · requirements · design · implement · review · release · done · dropped · parked |
-| Status | waiting · claimed · at gate · needs you |
+| Status | waiting · claimed · at gate · needs you · closed (when the stage is done, dropped or parked) |
 | Size | small · standard · large |
 | Priority | high · medium · low |
 | Release mode | hold · straight through |
 | Design visibility | by exception · show me the design |
 | Permissions granted | <start a reviewer, push documents, merge, deploy, apply additive migrations, remove own worktree> |
 | Code written by | <model family; set at Implement> |
+| Fix written by | <model family of the latest review fix, if a reviewer fixed its own findings; else blank> |
 | Review round | 0 |
+| Open request | none (or the request type while a request to the owner is unanswered: define, decide, clarify, permit, provide, review) |
 | Found from | <item id, if discovered during other work> |
+| Blocked by | <item id, and the stage of this item it blocks; blank when nothing blocks> |
+| Tool restriction | <optional: the tool that must do a named stage, only because of files another tool may not edit; else blank> |
 
 ## Claim
 
